@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "netbird.fullname" . }}-management
-  {{- with .Values.deploymentAnnotations }}
+  {{- with .Values.management.deploymentAnnotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
@@ -43,90 +43,227 @@ spec:
               envsubst < /tmp/netbird/management.tmpl.json > /etc/netbird/management.json &&
               cat /etc/netbird/management.json
           env:
-            - name: NETBIRD_SIGNAL_URI
-              value: {{ .Values.signal.uri }}
-            - name: NETBIRD_SIGNAL_PROTOCOL
-              value: {{ .Values.signal.protocol }}
+            # Configurações STUN
             - name: NETBIRD_STUN_URI
-              value: {{ .Values.stun.uri }}
+              value: "{{ .Values.management.config.stun.uri }}"
+            # Configurações TURN
             - name: NETBIRD_TURN_URI
-              value: {{ .Values.turn.uri }}
-            {{- with .Values.turn.user }}
+              value: "{{ .Values.management.config.turn.uri }}"
+            {{- with .Values.management.config.turn.user }}
             - name: NETBIRD_TURN_USER
               value: {{ . }}
             {{- end }}
-            {{- with .Values.turn.secretKeyRef }}
+            {{- with .Values.management.config.turn.secretKeyRef }}
             - name: NETBIRD_TURN_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ .name }}
                   key: {{ .key }}
             {{- end }}
-            - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
-              value: "{{ .Values.auth.authority }}/.well-known/openid-configuration"
+            # Configurações de sinalização
+            - name: NETBIRD_SIGNAL_PROTOCOL
+              value: "{{ .Values.signal.protocol }}"
+            - name: NETBIRD_SIGNAL_URI
+              value: "{{ .Values.signal.uri }}"
+            # Configuração de armazenamento de dados
+            - name: NETBIRD_DATASTORE_ENC_KEY
+              value: "{{ .Values.management.config.dataStore.encryptionKey }}"
+            # Configuração do motor de armazenamento
+            - name: NETBIRD_STORE_CONFIG_ENGINE
+              value: "{{ .Values.management.config.storeConfig.engine }}"
+            # Configurações HTTP
+            - name: NETBIRD_MGMT_API_PORT
+              value: "{{ .Values.management.config.http.port }}"
+            - name: NETBIRD_AUTH_AUTHORITY
+              value: "{{ .Values.management.config.http.authIssuer }}"
+            # - name: NETBIRD_AUTH_AUDIENCE
+            #   value: "{{ .Values.management.config.http.authAudience }}"
+            - name: NETBIRD_AUTH_JWT_CERTS
+              value: "{{ .Values.management.config.http.authKeysLocation }}"
+            # - name: NETBIRD_AUTH_USER_ID_CLAIM
+            #   value: "{{ .Values.management.config.http.userIdClaim }}"
             - name: NETBIRD_MGMT_API_CERT_FILE
-              value: ""
+              value: "{{ .Values.management.config.http.certFile }}"
             - name: NETBIRD_MGMT_API_CERT_KEY_FILE
-              value: ""
+              value: "{{ .Values.management.config.http.certKey }}"
+            - name: NETBIRD_MGMT_IDP_SIGNKEY_REFRESH
+              value: "{{ .Values.management.config.http.idpSignKeyRefreshEnabled }}"
+            # Configuração para Zitadel
+            {{- if eq .Values.management.config.auth.provider "zitadel" }}
+            - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/.well-known/openid-configuration"
+            - name: NETBIRD_USE_AUTH0
+              value: "false"
+            - name: NETBIRD_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_SUPPORTED_SCOPES
+              value: "openid profile email offline_access api"
             - name: NETBIRD_AUTH_AUDIENCE
-              value: {{ .Values.auth.audience }}
-            - name: NETBIRD_AUTH_USER_ID_CLAIM
-              value: {{ .Values.auth.userIDClaim }}
-
-            # Device auth configuration.
-            {{- if eq .Values.auth.device.provider "hosted" }}
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_REDIRECT_URI
+              value: "/auth"
+            - name: NETBIRD_AUTH_SILENT_REDIRECT_URI
+              value: "/silent-auth"
             - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER
-              value: {{ .Values.auth.device.provider }}
-            - name: NETBIRD_AUTH_DEVICE_AUTH_AUDIENCE
-              value: "{{ .Values.auth.device.audience }}"
-            - name: NETBIRD_AUTH_DEVICE_AUTH_AUTHORITY
-              value: "{{ .Values.auth.device.authority }}"
+              value: "hosted"
+              name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+              name: NETBIRD_AUTH_DEVICE_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_MGMT_IDP
+              value: "zitadel"
+            - name: NETBIRD_IDP_MGMT_CLIENT_ID
+              value: "netbird"
+            - name: NETBIRD_IDP_MGMT_CLIENT_SECRET
+              value: "{{ .Values.management.config.auth.clientSecret }}"
+            - name: NETBIRD_IDP_MGMT_EXTRA_MANAGEMENT_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/management/v1"
+            {{- end }}
+            # Configuração para Keycloak
+            {{- if eq .Values.management.config.auth.provider "keycloak" }}
+            - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/realms/netbird/.well-known/openid-configuration"
+            - name: NETBIRD_USE_AUTH0
+              value: "false"
+            - name: NETBIRD_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_SUPPORTED_SCOPES
+              value: "openid profile email offline_access api"
+            - name: NETBIRD_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
             - name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID
-              value: "{{ .Values.auth.device.clientID }}"
-            - name: NETBIRD_AUTH_DEVICE_AUTH_DEVICE_AUTHORIZATION_ENDPOINT
-              value: "{{ .Values.auth.device.deviceAuthorizationEndpoint }}"
-            - name: NETBIRD_AUTH_DEVICE_AUTH_TOKEN_ENDPOINT
-              value: "{{ .Values.auth.device.tokenEndpoint }}"
-            - name: NETBIRD_AUTH_DEVICE_AUTH_SCOPE
-              value: "{{ default "openid" .Values.auth.device.scope }}"
-            - name: NETBIRD_AUTH_DEVICE_AUTH_USE_ID_TOKEN
-              value: "{{ default "false" .Values.auth.device.useIDToken }}"
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_MGMT_IDP
+              value: "keycloak"
+            - name: NETBIRD_IDP_MGMT_CLIENT_ID
+              value: "netbird-backend"
+            - name: NETBIRD_IDP_MGMT_CLIENT_SECRET
+              value: "{{ .Values.management.config.auth.clientSecret }}"
+            - name: NETBIRD_IDP_MGMT_EXTRA_ADMIN_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/admin/realms/netbird"
             {{- end }}
-
-            # IDP configuration.
-            - name: NETBIRD_IDP_MANAGER_TYPE
-              value: "{{ .Values.idp.managerType }}"
-
-            {{- if ne .Values.idp.managerType "none" }}
-            - name: NETBIRD_IDP_CLIENT_ID
-              value: "{{ .Values.idp.clientID }}"
-            - name: NETBIRD_IDP_CLIENT_SECRET
-              value: "{{ .Values.idp.clientSecret }}"
-            {{- with .Values.idp.secretKeyRef }}
-            - name: NETBIRD_IDP_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .name }}
-                  key: {{ .key }}
+            # Configuração para Authentik
+            {{- if eq .Values.management.config.auth.provider "authentik" }}
+            - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/application/o/netbird/.well-known/openid-configuration"
+            - name: NETBIRD_AUTH_TOKEN_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/application/o/token/"
+            - name: NETBIRD_USE_AUTH0
+              value: "false"
+            - name: NETBIRD_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_SUPPORTED_SCOPES
+              value: "openid profile email offline_access api"
+            - name: NETBIRD_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_DEVICE_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_MGMT_IDP
+              value: "authentik"
+            - name: NETBIRD_IDP_MGMT_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_CONFIG
+            #  value: "{\"Username\": \"Netbird\", \"Passsword\": \"{{ .Values.management.config.auth.clientSecret }}\"}"
+            - name: NETBIRD_IDP_MGMT_EXTRA_PASSWORD
+              value: "{{ .Values.management.config.auth.clientSecret }}"
             {{- end }}
-            - name: NETBIRD_IDP_GRANT_TYPE
-              value: "{{ .Values.idp.grantType }}"
+            {{- if eq .Values.management.config.auth.provider "azure-ad" }}
+            # - name: NETBIRD_DOMAIN="<YOUR_DOMAIN>"
+            # - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT="https://login.microsoftonline.com/<TENANT_ID>/v2.0/.well-known/openid-configuration"
+            # - name: NETBIRD_USE_AUTH0=false
+            # - name: NETBIRD_AUTH_CLIENT_ID="<APPLICATION_ID>"
+            # - name: NETBIRD_AUTH_SUPPORTED_SCOPES="openid profile email offline_access api://<APPLICATION_ID>/api"
+            # - name: NETBIRD_AUTH_AUDIENCE="<APPLICATION_ID>"
+            # - name: NETBIRD_AUTH_REDIRECT_URI="/auth"
+            # - name: NETBIRD_AUTH_SILENT_REDIRECT_URI="/silent-auth"
+            # - name: NETBIRD_AUTH_USER_ID_CLAIM="oid"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER="none"
+            # - name: NETBIRD_MGMT_IDP="azure"
+            # - name: NETBIRD_IDP_MGMT_CLIENT_ID="<APPLICATION_ID>"
+            # - name: NETBIRD_IDP_MGMT_CLIENT_SECRET="<CLIENT_SECRET>"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_OBJECT_ID="<OBJECT_ID>"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_GRAPH_API_ENDPOINT="https://graph.microsoft.com/v1.0"
             {{- end }}
-
-            {{- if eq .Values.idp.managerType "auth0" }}
-            - name: NETBIRD_IDP_AUTH0_AUDIENCE
-              value: "{{ .Values.idp.audience }}"
-            - name: NETBIRD_IDP_AUTH0_AUTH_ISSUER
-              value: "{{ .Values.idp.authIssuer }}"
+            {{- if eq .Values.management.config.auth.provider "okta" }}
+            # - name: NETBIRD_DOMAIN="<YOUR_DOMAIN>"
+            # - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT="https://<YOUR_OKTA_ORGANIZATION_URL>/.well-known/openid-configuration"
+            # - name: NETBIRD_USE_AUTH0=false
+            # - name: NETBIRD_AUTH_AUDIENCE="<<NETBIRD_CLIENT_ID>>"
+            # - name: NETBIRD_AUTH_CLIENT_ID="<NETBIRD_CLIENT_ID>"
+            # - name: NETBIRD_AUTH_SUPPORTED_SCOPES="openid profile email"
+            # - name: NETBIRD_AUTH_REDIRECT_URI="/auth"
+            # - name: NETBIRD_AUTH_SILENT_REDIRECT_URI="/silent-auth"
+            # - name: NETBIRD_TOKEN_SOURCE="idToken"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER="hosted"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID="<NETBIRD_NATIVE_CLIENT_ID>>"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_AUDIENCE="<NETBIRD_NATIVE_CLIENT_ID>"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_SCOPE="openid email"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_USE_ID_TOKEN=true
+            # - name: NETBIRD_MGMT_IDP="okta"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_API_TOKEN="<api_token>"
             {{- end }}
-
-            {{- if eq .Values.idp.managerType "keycloak" }}
-            - name: NETBIRD_IDP_KEYCLOAK_ADMIN_ENDPOINT
-              value: "{{ .Values.idp.adminEndpoint }}"
-            - name: NETBIRD_IDP_KEYCLOAK_TOKEN_ENDPOINT
-              value: "{{ .Values.idp.tokenEndpoint }}"
+            {{- if eq .Values.management.config.auth.provider "google" }}
+            # - name: NETBIRD_DOMAIN="<YOUR_DOMAIN>"
+            # - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT="https://accounts.google.com/.well-known/openid-configuration"
+            # - name: NETBIRD_USE_AUTH0=false
+            # - name: NETBIRD_AUTH_AUDIENCE="<OAUTH_CLIENT_ID>"
+            # - name: NETBIRD_AUTH_CLIENT_ID="<OAUTH_CLIENT_ID>"
+            # - name: NETBIRD_AUTH_CLIENT_SECRET="<OAUTH_CLIENT_SECRET>"
+            # - name: NETBIRD_AUTH_SUPPORTED_SCOPES="openid profile email"
+            # - name: NETBIRD_AUTH_REDIRECT_URI="/auth"
+            # - name: NETBIRD_AUTH_SILENT_REDIRECT_URI="/silent-auth"
+            # - name: NETBIRD_TOKEN_SOURCE="idToken"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER="none"
+            # - name: NETBIRD_MGMT_IDP="google"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_SERVICE_ACCOUNT_KEY="<BASE64_SERVICE_ACCOUNT_KEY>"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_CUSTOMER_ID="<GOOGLE_WORKSPACE_CUSTOMER_ID>"
             {{- end }}
-
+            {{- if eq .Values.management.config.auth.provider "auth0" }}
+            # - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT="https://<DOMAIN>/.well-known/openid-configuration"
+            # - name: NETBIRD_USE_AUTH0=true
+            # - name: NETBIRD_AUTH_CLIENT_ID="<Client_ID>"
+            # - name: NETBIRD_AUTH_SUPPORTED_SCOPES="openid profile email offline_access api email_verified"
+            # - name: NETBIRD_AUTH_AUDIENCE="<IDENTIFIER>"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID="<INTERACTIVE_CLIENT_ID>"
+            # - name: NETBIRD_MGMT_IDP="auth0"
+            # - name: NETBIRD_IDP_MGMT_CLIENT_ID="<NETBIRD_API_CLIENT_ID>"
+            # - name: NETBIRD_IDP_MGMT_CLIENT_SECRET="<NETBIRD_API_CLIENT_SECRET>"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_AUDIENCE="https://<DOMAIN>/api/v2/"
+            {{- end }}
+            {{- if eq .Values.management.config.auth.provider "jumpcloud" }}
+            # - name: NETBIRD_DOMAIN="<YOUR_DOMAIN>"
+            # - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT="https://oauth.id.jumpcloud.com/.well-known/openid-configuration"
+            # - name: NETBIRD_USE_AUTH0=false
+            # - name: NETBIRD_DASH_AUTH_USE_AUDIENCE=false
+            # - name: NETBIRD_AUTH_AUDIENCE="<CLIENT_ID>"
+            # - name: NETBIRD_AUTH_SUPPORTED_SCOPES="openid profile email offline_access"
+            # - name: NETBIRD_AUTH_CLIENT_ID="<CLIENT_ID>"
+            # - name: NETBIRD_AUTH_REDIRECT_URI="/auth"
+            # - name: NETBIRD_AUTH_SILENT_REDIRECT_URI="/silent-auth"
+            # - name: NETBIRD_TOKEN_SOURCE="idToken"
+            # - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER="none"
+            # - name: NETBIRD_MGMT_IDP="jumpcloud"
+            # - name: NETBIRD_IDP_MGMT_EXTRA_API_TOKEN="<API_TOKEN>"
+            {{- end }}
+            # Configuração do fluxo de autorização PKCE
+            # - name: NETBIRD_AUTH_PKCE_AUDIENCE
+            #   value: "{{ .Values.management.config.pkce.audience }}"
+            # #- name: NETBIRD_AUTH_CLIENT_ID
+            # #  value: "{{ .Values.management.config.pkce.clientId }}"
+            # - name: NETBIRD_AUTH_CLIENT_SECRET
+            #   value: "{{ .Values.management.config.pkce.clientSecret }}"
+            # - name: NETBIRD_AUTH_PKCE_AUTHORIZATION_ENDPOINT
+            #   value: "{{ .Values.management.config.pkce.authEndpoint }}"
+            # - name: NETBIRD_AUTH_TOKEN_ENDPOINT
+            #   value: "{{ .Values.management.config.pkce.tokenEndpoint }}"
+            # # - name: NETBIRD_AUTH_SUPPORTED_SCOPES
+            # #   value: "{{ .Values.management.config.pkce.scope }}"
+            # - name: NETBIRD_AUTH_PKCE_REDIRECT_URLS
+            #   value: "{{ .Values.management.config.pkce.redirectUrls }}"
+            - name: NETBIRD_AUTH_PKCE_USE_ID_TOKEN 
+              value: "{{ .Values.management.config.pkce.useIdToken }}"
           volumeMounts:
             - mountPath: /etc/netbird
               name: config
@@ -145,6 +282,31 @@ spec:
             - console
             - --dns-domain
             - {{ .Values.management.dnsDomain }}
+          env:
+            {{- if eq .Values.management.config.auth.provider "authentik" }}
+            - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
+              value: "https://{{ .Values.management.config.auth.host }}/application/o/netbird/.well-known/openid-configuration"
+            - name: NETBIRD_USE_AUTH0
+              value: "false"
+            - name: NETBIRD_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_SUPPORTED_SCOPES
+              value: "openid profile email offline_access api"
+            - name: NETBIRD_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_DEVICE_AUTH_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_AUTH_DEVICE_AUTH_AUDIENCE
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_MGMT_IDP
+              value: "authentik"
+            - name: NETBIRD_IDP_MGMT_CLIENT_ID
+              value: "{{ .Values.management.config.auth.clientId }}"
+            - name: NETBIRD_IDP_MGMT_EXTRA_USERNAME
+              value: "Netbird"
+            - name: NETBIRD_IDP_MGMT_EXTRA_PASSWORD
+              value: "{{ .Values.management.config.auth.clientSecret }}"
+            {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.management.service.port }}

@@ -1,62 +1,3 @@
----
-## @section NetBird Parameters
-
-auth:
-  ## @param auth.audience
-  ##
-  audience: account
-
-  ## @param auth.authority
-  ##
-  authority: http://keycloak.localtest.me:9000/realms/helm-charts
-  # authority: https://<tenant-name>.us.auth0.com
-
-  device:
-    ## @param auth.device.provider
-    ##
-    provider: none
-    # provider: hosted
-    # audience: account
-    # authority: https://example.com
-    # clientID: netbird-management
-    # deviceAuthorizationEndpoint: https://example.com/auth/device
-    # tokenEndpoint: https://example.com/token
-    # scope: openid
-    # useIDToken: false
-
-idp:
-
-  ## @param idp.managerType none, keycloak, or auth0
-  ##
-  managerType: none
-  # clientID:
-  # secretKeyRef:
-  #   name: idp-credentials
-  #   key: secretkey
-  # grantType:
-
-  # Auth0
-  # audience:
-  # authIssuer:
-
-  # Keycloak
-  # adminEndpoint:
-  # tokenEndpoint:
-
-stun:
-  ## @param stun.uri
-  ##
-  uri: stun:example.com:3478
-
-turn:
-  ## @param turn.uri
-  ##
-  uri: turn:example.com:3478
-  # user: turn-user
-  # secretKeyRef:
-  #   name: turn-credentials
-  #   key: password
-
 ## @param nameOverride
 ##
 nameOverride: ""
@@ -71,6 +12,51 @@ management:
   ## @param management.logLevel
   ##
   logLevel: info
+  config:
+    stun:
+      ## @param stun.uri
+      ##
+      uri: stun:example.com:3478
+    turn:
+      ## @param turn.uri
+      ##
+      uri: turn:example.com:3478
+      # user: turn-user
+      # secretKeyRef:
+      #   name: turn-credentials
+      #   key: password
+    http:
+      address: "0.0.0.0" # Endereço e porta do servidor HTTP, por exemplo: "0.0.0.0:8080"
+      port: 80
+      authIssuer: "" # Emissor para autenticação, por exemplo: "https://issuer.com"
+      # authAudience: "" # Audiência para autenticação, por exemplo: "api://default"
+      authKeysLocation: "" # Localização das chaves JWT
+      # userIdClaim: "" # Reivindicação de ID do usuário no JWT
+      certFile: "" # Caminho para o arquivo de certificado
+      certKey: "" # Caminho para a chave do certificado
+      idpSignKeyRefreshEnabled: false # Habilita a atualização da chave de assinatura do IdP
+    auth:
+      provider: "authentik" # Substitua com "zitadel", "keycloak", "authentik", "azure-ad", "okta", "google", "auth0", "authentik", "jumpcloud"
+      host: "authentik.admin.datacosmos.com.br"
+      clientId: "qqVU5bbK9H3ZdJA877VXJjN2lE3RBKqEqNLgZ7yp" # Substitua com o ID do cliente para a sua instalação
+      clientSecret: "fCCBwFMU0ukNxq8hARivDLXsbIMZdIPnMsBsCM6mM7meC2IxiBf50ZZJrhL4"
+      apiToken: "" # Substitua com o Token, usado em okta e jumpcloud
+    pkce:
+      audience: "" # Audiência para o fluxo PKCE
+      clientId: "" # ID do cliente para o fluxo PKCE
+      clientSecret: "" # Segredo do cliente para o fluxo PKCE
+      authEndpoint: "" # Endpoint de autorização para o fluxo PKCE
+      tokenEndpoint: "" # Endpoint para obtenção do token no fluxo PKCE
+    #  scope: "" # Escopo para o fluxo PKCE
+      redirectUrls: "" # URLs de redirecionamento para o fluxo PKCE
+      useIdToken: false # Indica se o ID Token deve ser usado
+    # Configuração de armazenamento de dados
+    dataStore:
+      encryptionKey: "" # Chave de criptografia para o armazenamento de dados
+    # Configuração do motor de armazenamento
+    storeConfig:
+      engine: "" # Motor de armazenamento, por exemplo: "mysql"
+
 
   ## @param management.replicaCount
   ##
@@ -145,10 +131,14 @@ management:
     ##
     port: 80
 
+  storeConfig:
+    ## sqlite or jsonfile
+    engine: ""
+
   ingress:
     ## @param management.ingress.enabled
     ##
-    enabled: false
+    enabled: true
 
     ## @param management.ingress.className
     ##
@@ -157,14 +147,12 @@ management:
     ## @param management.ingress.annotations
     ##
     annotations:
-      {}
       # kubernetes.io/ingress.class: nginx
-      # kubernetes.io/tls-acme: "true"
-
+      kubernetes.io/tls-acme: "true"
     hosts:
       ## @param management.ingress.hosts[0].host
       ##
-      - host: example.com
+      - host: n.datacosmos.com.br
         paths:
           ## @param management.ingress.hosts[0].paths[0].path
           ##
@@ -174,10 +162,10 @@ management:
             pathType: ImplementationSpecific
     ## @param management.ingress.tls
     ##
-    tls: []
-    #  - secretName: chart-example-tls
-    #    hosts:
-    #      - chart-example.local
+    tls:
+    - secretName: n.datacosmos.com.br-tls
+      hosts:
+      - n.datacosmos.com.br
 
   ## @param management.resources
   ##
@@ -252,7 +240,7 @@ signal:
 
   ## @param signal.uri
   ##
-  uri: example.com:10000
+  uri: signal.n.datacosmos.com.br:443
 
   ## @param signal.protocol grpc, http, https
   ##
@@ -332,7 +320,7 @@ signal:
   ingress:
     ## @param signal.ingress.enabled
     ##
-    enabled: false
+    enabled: true
 
     ## @param signal.ingress.className
     ##
@@ -341,14 +329,13 @@ signal:
     ## @param signal.ingress.annotations
     ##
     annotations:
-      {}
       # kubernetes.io/ingress.class: nginx
-      # kubernetes.io/tls-acme: "true"
+      kubernetes.io/tls-acme: "true"
 
     hosts:
       ## @param signal.ingress.hosts[0].host
       ##
-      - host: example.com
+      - host: signal.n.datacosmos.com.br
         paths:
           ## @param signal.ingress.hosts[0].paths[0].path
           ##
@@ -358,10 +345,10 @@ signal:
             pathType: ImplementationSpecific
     ## @param signal.ingress.tls
     ##
-    tls: []
-    #  - secretName: chart-example-tls
-    #    hosts:
-    #      - chart-example.local
+    tls:
+    - secretName: signal.n.datacosmos.com.br-tls
+      hosts:
+        - signal.n.datacosmos.com.br
 
   ## @param signal.resources
   ##
