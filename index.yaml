@@ -4,6 +4,23 @@ entries:
   - annotations:
       artifacthub.io/category: networking
       artifacthub.io/changes: |
+        - kind: removed
+          description: Remove built-in Traefik support; manage routes separately
+      artifacthub.io/license: MIT
+      artifacthub.io/prerelease: "true"
+    apiVersion: v2
+    appVersion: 4.19.2-r0
+    created: "2026-12-17T14:07:23.352323081Z"
+    description: Coturn TURN server
+    digest: 0fa465b67f906bfa421afc2e24b954753761f4c614fb072a42c9bb93fd0ec2db
+    name: coturn
+    type: application
+    urls:
+    - coturn-2.0.0.tgz
+    version: 2.0.0
+  - annotations:
+      artifacthub.io/category: networking
+      artifacthub.io/changes: |
         - kind: changed
           description: Update to 4.19.2-r0
         - kind: added
@@ -12,7 +29,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.19.2-r0
-    created: "2026-12-17T14:00:26.898153152Z"
+    created: "2026-12-17T14:07:23.351761733Z"
     description: Coturn TURN server
     digest: c237bbf1547bbc8b9e8393feb42e74e73d51cbb05f0310edef60cd331b5619f1
     name: coturn
@@ -29,7 +46,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.10.0-r1
-    created: "2026-12-17T14:00:26.897633735Z"
+    created: "2026-12-17T14:07:23.351217768Z"
     description: Coturn TURN server
     digest: b5a1ed503548c1b4610af3456dec64e241284734b15efe4ec854975f33b7d1f3
     name: coturn
@@ -46,7 +63,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.7.0-r2
-    created: "2026-12-17T14:00:26.897062458Z"
+    created: "2026-12-17T14:07:23.350617922Z"
     description: Coturn TURN server
     digest: 34de8a271e6de0d550f5c07dd1f87dfcdae863265aa73e954b754297b85bb750
     name: coturn
@@ -63,7 +80,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.3-r3
-    created: "2026-12-17T14:00:26.896527837Z"
+    created: "2026-12-17T14:07:23.350023491Z"
     description: Coturn TURN server
     digest: 3d91cbf9971ec0b8a27d908b0fb2e0ba88f6e522ab3857089299374969e58e99
     name: coturn
@@ -82,7 +99,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.3-r2
-    created: "2026-12-17T14:00:26.895593971Z"
+    created: "2026-12-17T14:07:23.348555542Z"
     description: Coturn TURN server
     digest: fdef5af703edd1d3e46af0966edb28615b958fef7f4b18cef5fc9c988c77d9b9
     name: coturn
@@ -99,7 +116,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.3-r2
-    created: "2026-12-17T14:00:26.894903644Z"
+    created: "2026-12-17T14:07:23.347994777Z"
     description: Coturn TURN server
     digest: b9ca8b20d421c871c734599832a4a58031fbfafa54b7b5bc32e5e1a49c776f91
     name: coturn
@@ -116,7 +133,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r8
-    created: "2026-12-17T14:00:26.894383795Z"
+    created: "2026-12-17T14:07:23.347440619Z"
     description: Coturn TURN server
     digest: e6a7b01eac05d9d40dab5502722fac94b567e92c38e1a1f617823db96a10bdcf
     name: coturn
@@ -133,7 +150,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r8
-    created: "2026-12-17T14:00:26.893955185Z"
+    created: "2026-12-17T14:07:23.346954996Z"
     description: Coturn TURN server
     digest: cab765f8a5db6f8d7f542cd97e600b3a8bce20f1edac3fac43b1c9c0e5de0791
     name: coturn
@@ -158,7 +175,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r7
-    created: "2026-12-17T14:00:26.893481647Z"
+    created: "2026-12-17T14:07:23.346415544Z"
     description: Coturn TURN server
     digest: 4d4aa85091db74109de4824b69457b91c84715ef3975ef42c48178fef52ea95b
     name: coturn
@@ -181,7 +198,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r4
-    created: "2026-12-17T14:00:26.893045095Z"
+    created: "2026-12-17T14:07:23.345880958Z"
     description: Coturn TURN server
     digest: 2331080fd53a2b1dce98406e8fe4f03b9bf03780e5ab71c8c968ecc1d5022938
     name: coturn
@@ -202,7 +219,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r3
-    created: "2026-12-17T14:00:26.892581351Z"
+    created: "2026-12-17T14:07:23.345342079Z"
     description: Coturn TURN server
     digest: 9610c2ae2dcf5d0ad9d3bca89adae152388fc39bfa3d6834a0f2ed35ce3fd602
     name: coturn
@@ -221,7 +238,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.2-r1
-    created: "2026-12-17T14:00:26.892125149Z"
+    created: "2026-12-17T14:07:23.344793409Z"
     description: Coturn TURN server
     digest: 0d7a1959619b386df53619885db95ddde5015c4d7c2bdc6f0ab690f7f6ee8cd0
     name: coturn
@@ -238,7 +255,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.1-r2
-    created: "2026-12-17T14:00:26.891620063Z"
+    created: "2026-12-17T14:07:23.344242447Z"
     description: Coturn TURN server
     digest: 681afccfffa9e248630b884d16616902a7c998181d82d59406a8ca67aef92a37
     name: coturn
@@ -252,7 +269,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 4.6.1-r2
-    created: "2026-12-17T14:00:26.89112364Z"
+    created: "2026-12-17T14:07:23.343687894Z"
     description: Coturn TURN server
     digest: b4c326f31ed129500ba42f5d4acc7a96676d9a0322b55c951596e861aff5341b
     name: coturn
@@ -270,9 +287,9 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.5
-    created: "2026-12-17T14:00:26.901854693Z"
+    created: "2026-12-17T14:07:23.356556223Z"
     description: A Helm chart for koptimize
-    digest: 5ad1b8db7387bf2d36e70723e804527ec006090d3a507e642401180c9e10f5ea
+    digest: f8c060466d893c55dd15b46c62438c25b57da254e337eda029788cad9abdd23c
     name: koptimize
     type: application
     urls:
@@ -287,7 +304,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.5
-    created: "2026-12-17T14:00:26.901588759Z"
+    created: "2026-12-17T14:07:23.356281026Z"
     description: A Helm chart for koptimize
     digest: faa23522e1117376a0a5a58753ad046f4882497d56150fd4718b6642839c5541
     name: koptimize
@@ -301,7 +318,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.5
-    created: "2026-12-17T14:00:26.901306712Z"
+    created: "2026-12-17T14:07:23.355998755Z"
     description: A Helm chart for koptimize
     digest: 1fae692b5131085b8b839223a01cc4d3ad380bd375666569fce80b871ae97fa0
     name: koptimize
@@ -315,7 +332,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.4
-    created: "2026-12-17T14:00:26.900788329Z"
+    created: "2026-12-17T14:07:23.355688099Z"
     description: A Helm chart for koptimize
     digest: a6f2c7a3927c02260428674fa90ef34de59655398edda5b03072342c16760de9
     name: koptimize
@@ -329,7 +346,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.4
-    created: "2026-12-17T14:00:26.90016214Z"
+    created: "2026-12-17T14:07:23.355370932Z"
     description: A Helm chart for koptimize
     digest: bb90b41578fb230f2e4bafe71199caac51909b5fbe16d15fe8c09eba5ccd7d07
     name: koptimize
@@ -343,7 +360,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.4
-    created: "2026-12-17T14:00:26.899765979Z"
+    created: "2026-12-17T14:07:23.354693294Z"
     description: A Helm chart for koptimize
     digest: 408afe92e5397ec767a00a8b612fccf8ddee472879b6014e7049dddb255c9a31
     name: koptimize
@@ -357,7 +374,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.2.3
-    created: "2026-12-17T14:00:26.899519104Z"
+    created: "2026-12-17T14:07:23.354008603Z"
     description: A Helm chart for koptimize
     digest: 8e1b20ca96ec51f2c03b59a1fcd31e217078bbfe173b1e302eb30cf7f7bb9462
     name: koptimize
@@ -371,7 +388,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.1.2
-    created: "2026-12-17T14:00:26.899278089Z"
+    created: "2026-12-17T14:07:23.353678272Z"
     description: A Helm chart for koptimize
     digest: 7e7b55fb05248cc25bc315e8a5820c0e8eec8e683bb1e78b53a70d55f13842a6
     name: koptimize
@@ -385,7 +402,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 1.1.2
-    created: "2026-12-17T14:00:26.899025155Z"
+    created: "2026-12-17T14:07:23.353368107Z"
     description: A Helm chart for koptimize
     digest: 03a09beede62f7e305258c16947122f25f42c52bf0cf41be19395b5cff36bf4b
     name: koptimize
@@ -395,7 +412,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-17T14:00:26.898797129Z"
+    created: "2026-12-17T14:07:23.353109965Z"
     description: A Helm chart for koptimize
     digest: f5633b10519ca7ac894f34afc6f0771b807e47227723d80c303b70a979a1a8e8
     name: koptimize
@@ -405,7 +422,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-17T14:00:26.898580921Z"
+    created: "2026-12-17T14:07:23.35287335Z"
     description: A Helm chart for koptimize
     digest: ac5b34e2b5e0934bfe44a15c4edaf935ab9dc33918c4fc9fada45fe8c86e9f10
     name: koptimize
@@ -415,7 +432,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 1.1.0
-    created: "2026-12-17T14:00:26.898376351Z"
+    created: "2026-12-17T14:07:23.352609963Z"
     description: A Helm chart for koptimize
     digest: 6706571839c98d23d2fcaebf2f635f97619c202bfba6e3e6d7809c5ae41d2f3c
     name: koptimize
@@ -433,7 +450,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.45.1
-    created: "2026-12-17T14:00:26.90884839Z"
+    created: "2026-12-17T14:07:23.365608619Z"
     deprecated: true
     description: 'DEPRECATED: Use the official chart instead.'
     digest: ad55b8e2539d17dbcc0c86eebff009d586fc6a4328050e8b3b4d0f72dd121a7d
@@ -452,7 +469,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.45.1
-    created: "2026-12-17T14:00:26.908277354Z"
+    created: "2026-12-17T14:07:23.364205034Z"
     description: NetBird VPN management platform
     digest: 001e879818eea75ec4512e6373b866f8c7a945edb0e8c37a5d43b343a2cebaa0
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -480,7 +497,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.45.1
-    created: "2026-12-17T14:00:26.907721251Z"
+    created: "2026-12-17T14:07:23.363473675Z"
     description: NetBird VPN management platform
     digest: 5a91c7945d027476c17abf0be90d605eca3cdc6dc5562a47ce4d3a1d6e70af0d
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -498,7 +515,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.35.2
-    created: "2026-12-17T14:00:26.90716075Z"
+    created: "2026-12-17T14:07:23.362818904Z"
     description: NetBird VPN management platform
     digest: 8c75ae930bb5aafc79c45c23ed0f3388d6834196694556c7d805bfee0d77fa5c
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -516,7 +533,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.26.3
-    created: "2026-12-17T14:00:26.906635714Z"
+    created: "2026-12-17T14:07:23.362199696Z"
     description: NetBird VPN management platform
     digest: a12b4e76409485944c883c82af311767a40c3df2c9ed7b8d2921cc9cef3ae858
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -534,7 +551,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.26.3
-    created: "2026-12-17T14:00:26.906248366Z"
+    created: "2026-12-17T14:07:23.361721962Z"
     description: NetBird VPN management platform
     digest: 10c5ff2cb7095368fa69df9b448d6ccf009b5cb355ae78fd6514d6532cbe538e
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -556,7 +573,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.25.5
-    created: "2026-12-17T14:00:26.905803121Z"
+    created: "2026-12-17T14:07:23.361264963Z"
     description: NetBird VPN management platform
     digest: dd1a1a74391e2e61f48a60a466ebccbd511d81dd4665f3fa4b4323c2ddcb8697
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -576,7 +593,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.23.4
-    created: "2026-12-17T14:00:26.905111222Z"
+    created: "2026-12-17T14:07:23.360762665Z"
     description: NetBird VPN management platform
     digest: 9dfb8f30eaf3d88aa1014820e649056ad28c935baed223cdd430d50ca9613721
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -594,7 +611,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.23.4
-    created: "2026-12-17T14:00:26.90430549Z"
+    created: "2026-12-17T14:07:23.360008214Z"
     description: NetBird VPN management platform
     digest: 67d03873036e1081524fdf36c3f596da2f9f6323ffd3009fb68611107131dcb7
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -609,7 +626,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.21.7
-    created: "2026-12-17T14:00:26.903906635Z"
+    created: "2026-12-17T14:07:23.358901347Z"
     description: NetBird VPN management platform
     digest: bfe92ee2cee0fcaaf5e6ca0fe24a40ea2f8796a323a40c0a02a253f01571da43
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -624,7 +641,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.21.3
-    created: "2026-12-17T14:00:26.903524165Z"
+    created: "2026-12-17T14:07:23.358417728Z"
     description: NetBird VPN management platform
     digest: bfa3a24c2e022533789a1f4861d05b0f1431cb727f4b3c63ec7f8a2f7116e5f0
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -639,7 +656,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.20.5
-    created: "2026-12-17T14:00:26.90315139Z"
+    created: "2026-12-17T14:07:23.357955189Z"
     description: NetBird VPN management platform
     digest: ee6b3e03dd15b50ee7579e13fa5d70a327ea386a07a5fb88c86b732843fd5576
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -654,7 +671,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.20.5
-    created: "2026-12-17T14:00:26.90274938Z"
+    created: "2026-12-17T14:07:23.357507647Z"
     description: NetBird VPN management platform
     digest: ec8d1ac9527338af32f0b27d8e982b05257712ac1bd5885366a67b84e5f6da32
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -669,7 +686,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.19.0
-    created: "2026-12-17T14:00:26.902349223Z"
+    created: "2026-12-17T14:07:23.35707048Z"
     description: NetBird VPN management platform
     digest: 6172abfeeb09510a8ea8dd1f2e9cfb3cf2b420e23828a7069089ae74db8f9167
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -684,7 +701,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.19.0
-    created: "2026-12-17T14:00:26.91416592Z"
+    created: "2026-12-17T14:07:23.371337989Z"
     description: NetBird VPN management platform
     digest: 71988e46074a2368c1425167f65cf22ba93dd5c9162b442411fbffe02e100abd
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -699,7 +716,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.16.0
-    created: "2026-12-17T14:00:26.913294979Z"
+    created: "2026-12-17T14:07:23.370890473Z"
     description: NetBird VPN management platform
     digest: 15cc12e7524fa2cb5db5fbaae82e77543c36e46a6622be0d6738e8076f4911cd
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -714,7 +731,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.16.0
-    created: "2026-12-17T14:00:26.912832007Z"
+    created: "2026-12-17T14:07:23.370220569Z"
     description: NetBird VPN management platform
     digest: 92fd5eda027e7298ed382b2d14c3c81f420f7a189ba3bbf3b6ae230a8cb65663
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -729,7 +746,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.16.0
-    created: "2026-12-17T14:00:26.912472221Z"
+    created: "2026-12-17T14:07:23.369180683Z"
     description: NetBird VPN management platform
     digest: 7733f82dd6f3e5bf375917dbc521948b3fc18421fbcebd3ff60e41e2b0a68693
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -744,7 +761,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.912121049Z"
+    created: "2026-12-17T14:07:23.368763639Z"
     description: NetBird VPN management platform
     digest: eed8edf5122c48c320974e5057d284dfdaf8d4b8bb680ba0e36b954b124ea1d1
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -759,7 +776,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.911744017Z"
+    created: "2026-12-17T14:07:23.368347277Z"
     description: NetBird VPN management platform
     digest: 41ad2eef2f6c13d60115b6f8c83597efefd106990d3b66f7edbfb7729e8279b5
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -774,7 +791,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.911392944Z"
+    created: "2026-12-17T14:07:23.367927082Z"
     description: NetBird VPN management platform
     digest: 578e3c09d136dec8be754cfa47006640b2319fcb1c8b8a1ddffba8695e7b5ea7
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -789,7 +806,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.911032297Z"
+    created: "2026-12-17T14:07:23.367466687Z"
     description: NetBird VPN management platform
     digest: e2aee7a0fb83ca95f554dd15686397df19c1e24591bbfd550442b33f076a7354
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -804,7 +821,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.910613542Z"
+    created: "2026-12-17T14:07:23.367054909Z"
     description: NetBird VPN management platform
     digest: 8deab0273725223607f5100da4485942d0b832df90e9432c717f507d5974fb41
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -819,7 +836,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.910201908Z"
+    created: "2026-12-17T14:07:23.366599499Z"
     description: NetBird VPN management platform
     digest: a10f8c245aa942a07e21f07413d4e598f03ba47aaa01604b80b727fa52888c2c
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -834,7 +851,7 @@ entries:
       artifacthub.io/prerelease: "true"
     apiVersion: v2
     appVersion: 0.14.4
-    created: "2026-12-17T14:00:26.909620596Z"
+    created: "2026-12-17T14:07:23.366172639Z"
     description: NetBird VPN management platform
     digest: fc89ca018a2a11856b7cf01ad1649fe390356de05c025f11d5622ada4fe4f1ff
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -858,7 +875,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/src/assets/screenshots/add-peer.png
     apiVersion: v2
     appVersion: v2.90.2
-    created: "2026-12-17T14:00:26.918630612Z"
+    created: "2026-12-17T14:07:23.376546904Z"
     deprecated: true
     description: 'DEPRECATED: Use the official chart instead.'
     digest: cdc85a8f8ed19b708fdeb221df0f460cbbc4cca167a2a979896712075c103692
@@ -882,7 +899,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/src/assets/screenshots/add-peer.png
     apiVersion: v2
     appVersion: v2.90.2
-    created: "2026-12-17T14:00:26.918311088Z"
+    created: "2026-12-17T14:07:23.376258892Z"
     description: UI for the NetBird VPN management platform
     digest: 341837016a2e3938a3e9e5007f4517dd894e52a7e8f50abbcc2b8cb0560e76f3
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -909,7 +926,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v2.12.0
-    created: "2026-12-17T14:00:26.917707818Z"
+    created: "2026-12-17T14:07:23.375946309Z"
     description: UI for the NetBird VPN management platform
     digest: cadecf7de6ae5a4bf37cbe48dc957f5dab1552cfc7650ab0aa0460443ee11e67
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -934,7 +951,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v2.8.2
-    created: "2026-12-17T14:00:26.917162035Z"
+    created: "2026-12-17T14:07:23.375566109Z"
     description: UI for the NetBird VPN management platform
     digest: ed4dc3605fcd8b86bc40815c9bdc2b439ffb2780660b800cf44cba9627624139
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -959,7 +976,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v2.8.2
-    created: "2026-12-17T14:00:26.916909942Z"
+    created: "2026-12-17T14:07:23.374875448Z"
     description: UI for the NetBird VPN management platform
     digest: 5fdde44a5eaf758896940d68de734aa60881a10723853ed769b8af26fdbba0de
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -984,7 +1001,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v2.1.3
-    created: "2026-12-17T14:00:26.916661285Z"
+    created: "2026-12-17T14:07:23.374158165Z"
     description: UI for the NetBird VPN management platform
     digest: c963006835f1618a267cd782d7c01346aa9104c9709f4a9f4089a8b9e1bccc84
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1011,7 +1028,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.17.16
-    created: "2026-12-17T14:00:26.916417335Z"
+    created: "2026-12-17T14:07:23.373877795Z"
     description: UI for the NetBird VPN management platform
     digest: f07f4c11cd165c969b430298181f96bdfb928cd4eff99bb6d3412024f6cf5e71
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1033,7 +1050,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.15.2
-    created: "2026-12-17T14:00:26.916171172Z"
+    created: "2026-12-17T14:07:23.373568352Z"
     description: UI for the NetBird VPN management platform
     digest: 1f4aab433602d02ca5e3e1793517f3054c3f98958a560ac57234c9b0ca4205c8
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1055,7 +1072,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.15.1
-    created: "2026-12-17T14:00:26.915940492Z"
+    created: "2026-12-17T14:07:23.373300837Z"
     description: UI for the NetBird VPN management platform
     digest: 773d2e8ec1766d00c62a0e3560fd955dec2466e9ffdbe1f2ec7b642b3c18ac6a
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1077,7 +1094,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.15.0
-    created: "2026-12-17T14:00:26.915700448Z"
+    created: "2026-12-17T14:07:23.37303132Z"
     description: UI for the NetBird VPN management platform
     digest: a7851c44c30618f6c9637164076cf3d65f955a87718da438c0167cbb42659cbe
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1099,7 +1116,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.12.4
-    created: "2026-12-17T14:00:26.915468426Z"
+    created: "2026-12-17T14:07:23.372750931Z"
     description: UI for the NetBird VPN management platform
     digest: 791adbace92b4789652991dc644d948be46d8b3df01619259e4446ecbba7ff63
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1121,7 +1138,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.11.0
-    created: "2026-12-17T14:00:26.915236845Z"
+    created: "2026-12-17T14:07:23.372486945Z"
     description: UI for the NetBird VPN management platform
     digest: fe555347152359086ebed72a633c04bc4a95c2556e57bf85e1b5ec0cd7acdf90
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1143,7 +1160,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.11.0
-    created: "2026-12-17T14:00:26.91499623Z"
+    created: "2026-12-17T14:07:23.372225252Z"
     description: UI for the NetBird VPN management platform
     digest: 57f744f753abdfd4a37dfeaa9a85fc17f1df30bede6a4594b9ecb9751f4aa361
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1165,7 +1182,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.10.0
-    created: "2026-12-17T14:00:26.914728944Z"
+    created: "2026-12-17T14:07:23.371954985Z"
     description: UI for the NetBird VPN management platform
     digest: 0194dc609b53de3d0c2bc15e2f5cdbd730f91784b30f4c08c11aa8dc949adaca
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1187,7 +1204,7 @@ entries:
           url: https://raw.githubusercontent.com/netbirdio/dashboard/main/media/add-peer.png
     apiVersion: v2
     appVersion: v1.8.0
-    created: "2026-12-17T14:00:26.914464403Z"
+    created: "2026-12-17T14:07:23.371632096Z"
     description: UI for the NetBird VPN management platform
     digest: 7b7c583f047c6cb5597b6baa6906b3025db4b1962bc1a6c228d96da9d6a5329d
     icon: https://avatars.githubusercontent.com/u/100464677
@@ -1196,4 +1213,4 @@ entries:
     urls:
     - netbird-dashboard-0.2.0.tgz
     version: 0.2.0
-generated: "2026-12-17T14:00:26.890493324Z"
+generated: "2026-12-17T14:07:23.343052788Z"
