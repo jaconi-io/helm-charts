@@ -8,7 +8,7 @@ The chart includes a Helm test that starts `turnutils_peer` and sends UDP TURN
 relay traffic with `turnutils_uclient`:
 
 ```shell
-helm test coturn
+helm test coturn --namespace coturn
 ```
 
 The test uses the first entry from `users` when long-term credentials are enabled.

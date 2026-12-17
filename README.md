@@ -20,6 +20,7 @@ Install the Helm charts for testing:
 for f in */Chart.yaml; do
   chart=$(dirname $f)
   helm install --create-namespace --namespace $chart $chart $chart
+  helm test $chart --namespace $chart
 done
 ```
 
@@ -29,5 +30,6 @@ After changing things, update the Helm charts:
 for f in */Chart.yaml; do
   chart=$(dirname $f)
   helm upgrade --namespace $chart $chart $chart
+  helm test $chart --namespace $chart
 done
 ```
