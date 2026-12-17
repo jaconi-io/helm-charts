@@ -50,6 +50,15 @@ rules:
       - "get"
       - "create"
       - "update"
+  # The pre-delete hook removes only this controller's webhook configuration.
+  - apiGroups:
+      - "admissionregistration.k8s.io"
+    resources:
+      - "mutatingwebhookconfigurations"
+    resourceNames:
+      - "koptimize"
+    verbs:
+      - "delete"
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -77,6 +86,15 @@ rules:
       - "get"
       - "create"
       - "update"
+  # The pre-delete hook removes only this controller's TLS secret.
+  - apiGroups:
+      - ""
+    resources:
+      - "secrets"
+    resourceNames:
+      - "koptimize-tls"
+    verbs:
+      - "delete"
   - apiGroups:
       - coordination.k8s.io
     resources:
