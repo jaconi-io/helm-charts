@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "coturn.fullname" . }}-test
+  labels:
+    {{- include "coturn.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+spec:
+  restartPolicy: Never
+  {{- with .Values.imagePullSecrets }}
+  imagePullSecrets:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: test
+      image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+      imagePullPolicy: {{ .Values.image.pullPolicy }}
+      securityContext:
+        {{- toYaml .Values.securityContext | nindent 8 }}
+      env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        {{- if gt (len .Values.users) 0 }}
+        {{- with index .Values.users 0 }}
+        - name: COTURN_TEST_USERNAME
+          value: {{ .name | quote }}
+        - name: COTURN_TEST_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ .secretKeyRef.name }}
+              key: {{ .secretKeyRef.key }}
+        {{- end }}
+        {{- end }}
+      command:
+        - /bin/sh
+        - -c
+      args:
+        - |
+          set -eu
+
+          turnutils_peer -L "$POD_IP" -p 3480 >/dev/null 2>&1 &
+          peer_pid=$!
+          trap 'kill "$peer_pid" 2>/dev/null || true' EXIT
+          sleep 1
+
+          {{- if index .Values "lt-cred-mech" }}
+          turnutils_uclient -c -e "$POD_IP" -X -n 5 -p {{ .Values.service.ports.plain }} -u "$COTURN_TEST_USERNAME" -w "$COTURN_TEST_PASSWORD" {{ ternary (printf "%s-udp" (include "coturn.fullname" .)) (include "coturn.fullname" .) (eq .Values.service.type "LoadBalancer") }}
+          {{- else }}
+          turnutils_uclient -c -e "$POD_IP" -X -n 5 -p {{ .Values.service.ports.plain }} {{ ternary (printf "%s-udp" (include "coturn.fullname" .)) (include "coturn.fullname" .) (eq .Values.service.type "LoadBalancer") }}
+          {{- end }}
