@@ -14,12 +14,6 @@ Create a [kind](https://kind.sigs.k8s.io) cluster:
 kind create cluster --config kind.yaml
 ```
 
-Start [Keycloak](https://www.keycloak.org):
-
-```shell
-docker compose up --detach
-```
-
 Install the Helm charts for testing:
 
 ```shell
