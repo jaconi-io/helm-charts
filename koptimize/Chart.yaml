@@ -3,9 +3,12 @@ apiVersion: v2
 name: koptimize
 description: A Helm chart for koptimize
 type: application
-version: 0.5.4
+version: 0.6.0
 appVersion: "1.2.5"
 annotations:
   artifacthub.io/category: integration-delivery
   artifacthub.io/license: MIT
   artifacthub.io/prerelease: "true"
+  artifacthub.io/changes: |
+    - kind: changed
+      description: Update the hook image to registry.k8s.io/kubectl:v1.38.0
