@@ -45,10 +45,20 @@ spec:
               value: {{ .Values.auth.supportedScopes }}
             - name: USE_AUTH0
               value: "false"
+            {{- if .Values.auth.redirectUri }}
+            - name: AUTH_REDIRECT_URI
+              value: {{ .Values.auth.redirectUri }}
+            {{- end }}
+            {{- if .Values.auth.silentRedirectUri }}
+            - name: AUTH_SILENT_REDIRECT_URI
+              value: {{ .Values.auth.silentRedirectUri }}
+            {{- end }}
             - name: NETBIRD_MGMT_API_ENDPOINT
               value: {{ .Values.netbird.managementApiEndpoint }}
             - name: NETBIRD_MGMT_GRPC_API_ENDPOINT
               value: {{ .Values.netbird.managementGrpcApiEndpoint }}
+            - name: NETBIRD_TOKEN_SOURCE
+              value: {{ .Values.netbird.tokenSource }}
             - name: NGINX_SSL_PORT
               value: "443"
           ports:

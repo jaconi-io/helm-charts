@@ -136,3 +136,18 @@ Create the name of the relay service account to use
 {{- default "default" .Values.relay.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Get a secret either directly or from a secret key reference.
+*/}}
+{{- define "secretKeyRef" -}}
+{{- with .Values.datastore.encryptionKey.secretKeyRef }}
+- name: NETBIRD_DATASTORE_ENC_KEY
+    valueFrom:
+    secretKeyRef:
+        name: {{ .name }}
+        key: {{ .key }}
+{{- else }}
+- name: NETBIRD_DATASTORE_ENC_KEY
+    value: ""
+{{- end }}

@@ -43,15 +43,8 @@ spec:
               envsubst < /tmp/netbird/management.tmpl.json > /etc/netbird/management.json &&
               cat /etc/netbird/management.json
           env:
-            # General configuration.
-            - name: NETBIRD_DOMAIN
-              value: {{ .Values.domain | quote }}
 
             # STUN and TURN configuration.
-            - name: TURN_DOMAIN
-              value: {{ .Values.turn.domain | quote }}
-            - name: TURN_USER
-              value: {{ default "" .Values.turn.user | quote }}
             {{- with .Values.turn.secretKeyRef }}
             - name: TURN_PASSWORD
               valueFrom:
@@ -83,34 +76,14 @@ spec:
             - name: NETBIRD_SIGNAL_PROTOCOL
               value: {{ .Values.signal.protocol | quote }}
 
-            - name: NETBIRD_MGMT_DISABLE_DEFAULT_POLICY
-              value: {{ .Values.disableDefaultPolicy | quote }}
-
-            {{- with .Values.datastore.encryptionKey.secretKeyRef }}
-            - name: NETBIRD_DATASTORE_ENC_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .name }}
-                  key: {{ .key }}
-            {{- else }}
-            - name: NETBIRD_DATASTORE_ENC_KEY
-              value: ""
-            {{- end }}
-
             - name: NETBIRD_AUTH_OIDC_CONFIGURATION_ENDPOINT
               value: {{ default (printf "%s/.well-known/openid-configuration" .Values.auth.authority) .Values.auth.oidcConfigEndpoint | quote }}
             - name: NETBIRD_MGMT_API_CERT_FILE
               value: {{ .Values.management.tls.certFile | quote }}
             - name: NETBIRD_MGMT_API_CERT_KEY_FILE
               value: {{ .Values.management.tls.certKeyFile | quote }}
-            - name: NETBIRD_MGMT_API_PORT
-              value: {{ .Values.management.service.port | quote }}
             - name: NETBIRD_MGMT_IDP_SIGNKEY_REFRESH
               value: {{ .Values.management.idpSignKeyRefreshEnabled | quote }}
-            - name: NETBIRD_AUTH_AUTHORITY
-              value: {{ .Values.auth.authority | quote }}
-            - name: NETBIRD_AUTH_AUDIENCE
-              value: {{ .Values.auth.audience | quote }}
             - name: NETBIRD_AUTH_JWT_CERTS
               value: {{ .Values.auth.jwtCerts | quote }}
             - name: NETBIRD_AUTH_TOKEN_ENDPOINT
@@ -132,14 +105,6 @@ spec:
             - name: NETBIRD_IDP_MGMT_CLIENT_SECRET
               value: {{ default "" .Values.idp.clientSecret | quote }}
             {{- end }}
-            - name: NETBIRD_IDP_MGMT_EXTRA_CONFIG
-              {{- if .Values.idp.extraConfig }}
-              value: {{ .Values.idp.extraConfig | toJson | quote }}
-              {{- else if eq .Values.idp.managerType "keycloak" }}
-              value: {{ dict "AdminEndpoint" .Values.idp.adminEndpoint | toJson | quote }}
-              {{- else }}
-              value: "{}"
-              {{- end }}
 
             # Device auth configuration.
             - name: NETBIRD_AUTH_DEVICE_AUTH_PROVIDER

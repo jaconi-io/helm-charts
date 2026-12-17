@@ -20,6 +20,12 @@ auth:
   ## @param auth.userIDClaim
   userIDClaim: sub
 
+  ## @param auth.redirectUri
+  redirectUri: ~
+
+  ## @param auth.silentRedirectUri
+  silentRedirectUri: ~
+
 ## @section NetBird configuration
 
 netbird:
@@ -31,6 +37,9 @@ netbird:
 
   ## @param netbird.disableIPv6
   disableIPv6: true
+
+  ## @param netbird.tokenSource
+  tokenSource: accessToken
 
 ## @section Common configuration
 
