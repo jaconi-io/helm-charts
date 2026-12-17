@@ -72,31 +72,6 @@
                     "type": "string"
                 }
             }
-        },
-        "traefik": {
-            "type": "object",
-            "properties": {
-                "enabled": {
-                    "type": "boolean"
-                },
-                "entryPoints": {
-                    "type": "object",
-                    "properties": {
-                        "tcp": {
-                            "type": "string"
-                        },
-                        "tcp-tls": {
-                            "type": "string"
-                        },
-                        "udp": {
-                            "type": "string"
-                        },
-                        "udp-tls": {
-                            "type": "string"
-                        }
-                    }
-                }
-            }
         }
     }
 }
